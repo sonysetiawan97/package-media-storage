@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Build artifacts
+dist/
+*.tsbuildinfo
+
+# Test reports
+coverage/
+
+# Environment variables (if any local dev configs)
+.env
+
+# pnpm lockfile (if this package is managed by pnpm directly)
+pnpm-lock.yaml
