@@ -1,5 +1,5 @@
-import { IEncryptionProvider } from './domain/interfaces/IEncryptionProvider';
-import { EncryptionProviderFactory } from './infrastructure/factories/EncryptionProviderFactory';
+import { IEncryptionProvider } from '@domain/interfaces/IEncryptionProvider';
+import { EncryptionProviderFactory } from '@infrastructure/factories/EncryptionProviderFactory';
 
 // Export the interface for type hinting and dependency injection
 export { IEncryptionProvider };

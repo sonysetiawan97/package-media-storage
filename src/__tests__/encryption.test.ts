@@ -1,4 +1,4 @@
-import { EncryptionProviderFactory } from '../infrastructure/factories/EncryptionProviderFactory';
+import { EncryptionProviderFactory } from '@infrastructure/factories/EncryptionProviderFactory';
 
 describe('Encryption Utilities', () => {
   const encryptionProvider = EncryptionProviderFactory.getProvider();

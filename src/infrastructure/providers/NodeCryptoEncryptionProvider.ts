@@ -2,8 +2,11 @@ import crypto from 'crypto';
 import fs from 'fs';
 import { pipeline } from 'stream';
 import { promisify } from 'util';
-import { IEncryptionProvider } from '@/domain/interfaces/IEncryptionProvider';
-import { EncryptFileResult, EncryptBufferResult } from '@/domain/types/EncryptionTypes';
+import { IEncryptionProvider } from '@domain/interfaces/IEncryptionProvider';
+import {
+  EncryptFileResult,
+  EncryptBufferResult,
+} from '@domain/types/EncryptionTypes';
 
 const pipe = promisify(pipeline);
 
@@ -13,7 +16,11 @@ const getHashedKey = (key: string): Buffer => {
 };
 
 export class NodeCryptoEncryptionProvider implements IEncryptionProvider {
-  async encryptFile(inputPath: string, outputPath: string, key: string): Promise<EncryptFileResult> {
+  async encryptFile(
+    inputPath: string,
+    outputPath: string,
+    key: string
+  ): Promise<EncryptFileResult> {
     const iv = crypto.randomBytes(16);
     const hashedKey = getHashedKey(key);
     const cipher = crypto.createCipheriv('aes-256-cbc', hashedKey, iv);
@@ -26,7 +33,12 @@ export class NodeCryptoEncryptionProvider implements IEncryptionProvider {
     return { iv: iv.toString('hex'), filepath: outputPath };
   }
 
-  async decryptFile(inputPath: string, outputPath: string, key: string, ivHex: string): Promise<void> {
+  async decryptFile(
+    inputPath: string,
+    outputPath: string,
+    key: string,
+    ivHex: string
+  ): Promise<void> {
     const iv = Buffer.from(ivHex, 'hex');
     const hashedKey = getHashedKey(key);
     const decipher = crypto.createDecipheriv('aes-256-cbc', hashedKey, iv);
@@ -42,7 +54,10 @@ export class NodeCryptoEncryptionProvider implements IEncryptionProvider {
     const hashedKey = getHashedKey(key);
     const cipher = crypto.createCipheriv('aes-256-cbc', hashedKey, iv);
 
-    const encryptedBuffer = Buffer.concat([cipher.update(buffer), cipher.final()]);
+    const encryptedBuffer = Buffer.concat([
+      cipher.update(buffer),
+      cipher.final(),
+    ]);
 
     return { iv: iv.toString('hex'), encryptedBuffer };
   }
@@ -52,7 +67,10 @@ export class NodeCryptoEncryptionProvider implements IEncryptionProvider {
     const hashedKey = getHashedKey(key);
     const decipher = crypto.createDecipheriv('aes-256-cbc', hashedKey, iv);
 
-    const decryptedBuffer = Buffer.concat([decipher.update(encryptedBuffer), decipher.final()]);
+    const decryptedBuffer = Buffer.concat([
+      decipher.update(encryptedBuffer),
+      decipher.final(),
+    ]);
 
     return decryptedBuffer;
   }
