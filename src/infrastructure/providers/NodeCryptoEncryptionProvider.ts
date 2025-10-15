@@ -2,11 +2,11 @@ import crypto from 'crypto';
 import fs from 'fs';
 import { pipeline } from 'stream';
 import { promisify } from 'util';
-import { IEncryptionProvider } from '@domain/interfaces/IEncryptionProvider';
+import { IEncryptionProvider } from '../../domain/interfaces/IEncryptionProvider';
 import {
   EncryptFileResult,
   EncryptBufferResult,
-} from '@domain/types/EncryptionTypes';
+} from '../../domain/types/EncryptionTypes';
 
 const pipe = promisify(pipeline);
 
